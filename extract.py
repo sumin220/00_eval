@@ -1,3 +1,5 @@
+import json
+
 import anthropic
 
 # 1) 지저분한 채용 공고 1개를 그냥 코드에 박아넣는다 (지금은 이거 하나로 충분)
@@ -40,5 +42,11 @@ message = client.messages.create(
     ],
 )
 
-# 4) 받은 답을 그대로 화면에 출력한다
-print(message.content[0].text)
+# 4) 받은 답(JSON '문자열')을 진짜 파이썬 데이터(dict)로 바꾼다
+data = json.loads(message.content[0].text)
+
+# 5) 이제 칸 단위로 꺼내 쓸 수 있다 (아까는 에러 났던 동작!)
+print("전체 데이터:", data)
+print("직무명:", data["직무명"])
+print("연봉:", data["연봉"])
+print("요구기술 개수:", len(data["요구기술"]))
